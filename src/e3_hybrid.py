@@ -193,7 +193,11 @@ def main():
     use_fault = "--no-fault" not in sys.argv
     name = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "PhyChronos-Irr"
     torch.manual_seed(C.SEED)
-    cdf = chronos_all()
+    if "--backbone-ens" in sys.argv:          # E14: five-TSFM ensemble backbone instead of Chronos-2 with covariates
+        from e14_ens_backbone import ens_all
+        cdf = ens_all()
+    else:
+        cdf = chronos_all()
     mode = "single" if "--single" in sys.argv else "dual"
     frames, gates = [], []
     for z, f, _, orig in P.all_tasks():

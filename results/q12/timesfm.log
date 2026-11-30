@@ -1,0 +1,10 @@
+D:\research paper\november 17\src\e14_ens_backbone.py:35: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  ctx = ctx.reindex(full).bfill()
+D:\research paper\november 17\src\e14_ens_backbone.py:35: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  ctx = ctx.reindex(full).bfill()
+D:\research paper\november 17\src\e14_ens_backbone.py:35: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  ctx = ctx.reindex(full).bfill()
+D:\research paper\november 17\src\e14_ens_backbone.py:35: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  ctx = ctx.reindex(full).bfill()
+TimesFM-2.5: 3447 in-season origins
+saved

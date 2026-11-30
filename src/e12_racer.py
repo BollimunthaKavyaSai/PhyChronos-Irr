@@ -33,6 +33,7 @@ DOSE_H = 2
 LAM = dict(mono=1.0, band=1.0, caus=1.0, sat=0.2)
 DELTA, EPS = 0.5, 0.1
 OUT = C.RESULTS / "e12"
+SPLIT = "chrono"          # early-stopping split: "chrono" (last 15 % of training time) or "random"
 
 
 def cf_set(z, h, keep, bucket, x):
@@ -82,13 +83,22 @@ def racer_loss(head, x, c, p, y, cfs, z, use_cf=True):
     return L + LAM["mono"] * mono + LAM["band"] * band + LAM["caus"] * caus + LAM["sat"] * sat
 
 
-def train_racer(X, Cq, Pp, Y, CF, z, use_cf=True):
+def train_racer(X, Cq, Pp, Y, CF, z, use_cf=True, T=None):
     torch.manual_seed(C.SEED)
     head = HY.Head(X.shape[1], True)
     opt = torch.optim.Adam(head.parameters(), lr=3e-3, weight_decay=1e-4)
-    n = len(X); cut = int(n * 0.85)
-    tr = lambda a: a[:cut]
-    va = lambda a: a[cut:]
+    n = len(X)
+    if SPLIT == "chrono" and T is not None:
+        # validation = origins in the chronologically last 15 % of the training period (all their copies and
+        # counterfactual pairs stay together because they share the origin time)
+        ut = np.sort(np.unique(T))
+        cutoff = ut[int(len(ut) * 0.85)]
+        vmask = torch.tensor(T >= cutoff)
+    else:
+        vmask = torch.zeros(n, dtype=torch.bool); vmask[int(n * 0.85):] = True
+    tri, vai = torch.where(~vmask)[0], torch.where(vmask)[0]
+    tr = lambda a: a[tri]
+    va = lambda a: a[vai]
     best, state, bad = 1e9, None, 0
     for ep in range(400):
         head.train()
@@ -108,10 +118,10 @@ def train_racer(X, Cq, Pp, Y, CF, z, use_cf=True):
 
 
 def assemble(z, h0, tr, cdf, aug, bucket, lim, fault_aug=True):
-    parts = []
+    parts, times = [], []
     k, x, c, p, y = HY.build_xy(z, h0, tr, cdf, bucket, True)
     if k:
-        parts.append((x, c, p, y, cf_set(z, h0, k, bucket, x)))
+        parts.append((x, c, p, y, cf_set(z, h0, k, bucket, x))); times.append(np.array(k, dtype="datetime64[ns]"))
     if fault_aug:
         for ph, ts in phase_groups(z, h0).items():
             ts = [t for t in ts if t <= lim]
@@ -123,11 +133,13 @@ def assemble(z, h0, tr, cdf, aug, bucket, lim, fault_aug=True):
             if not k:
                 continue
             y = PH.arrays(h0, k)[4]
-            parts.append((x, c, p, y, cf_set(z, hp, k, bucket, x)))
+            parts.append((x, c, p, y, cf_set(z, hp, k, bucket, x))); times.append(np.array(k, dtype="datetime64[ns]"))
     cat = lambda i: torch.cat([q[i] for q in parts])
     CF = [(torch.cat([q[4][d][0] for q in parts]), torch.cat([q[4][d][1] for q in parts])) for d in range(len(DOSES))]
     X, Cq, Pp, Y = cat(0), cat(1), cat(2), cat(3)
     perm = torch.randperm(len(X), generator=torch.Generator().manual_seed(C.SEED))
+    T = np.concatenate(times)[perm.numpy()]
+    assemble.last_T = T
     return X[perm], Cq[perm], Pp[perm], Y[perm], [(a[perm], b[perm]) for a, b in CF]
 
 
@@ -155,20 +167,44 @@ def dose_diag(head, z, h, keep, cdf, bucket, name):
     return rows
 
 
+def q10_claim(key):
+    """Work-sharing guard for run_queue10: skip a job another lane has already started."""
+    import os
+    d = C.RESULTS / "q10" / "claims"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / key
+    try:
+        fd = os.open(str(f), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.close(fd)
+        return True
+    except FileExistsError:
+        print(f"skip {key}: claimed by another lane", flush=True)
+        return False
+
+
 def main():
-    variant = sys.argv[1] if len(sys.argv) > 1 else "full"      # full | nocf | nomono | noband | nocaus | nosat | nofa
-    names = {"full": "RACER-Irr (rerun)", "nocf": "RACER-Irr (no CF loss)", "nomono": "RACER-Irr (no monotonicity)",
+    variant = sys.argv[1] if len(sys.argv) > 1 else "main"
+    if variant != "main" and not q10_claim(f"e12_{variant}"):
+        return      # main | full | nocf | nomono | noband | nocaus | nosat | nofa
+    names = {"main": "RACER-Irr", "main_random": "RACER-Irr (random early-stopping split)", "ens": "RACER-Irr-Ens", "full": "RACER-Irr (rerun)", "nocf": "RACER-Irr (no CF loss)", "nomono": "RACER-Irr (no monotonicity)",
              "noband": "RACER-Irr (no physics band)", "nocaus": "RACER-Irr (no causality)", "nosat": "RACER-Irr (no saturation)",
              "nofa": "RACER-Irr (no fault augmentation)"}
     name = names[variant]
+    global SPLIT
+    if variant == "main_random":
+        SPLIT = "random"
     use_cf = variant != "nocf"
-    fault_aug = variant != "nofa"
+    fault_aug = variant not in ("nofa", "ens")   # the ensemble backbone is not available on fault-corrupted contexts
     for key, v in (("nomono", "mono"), ("noband", "band"), ("nocaus", "caus"), ("nosat", "sat")):
         if variant == key:
             LAM[v] = 0.0
     torch.set_num_threads(2)
     OUT.mkdir(parents=True, exist_ok=True)
-    cdf = HY.chronos_all()
+    if variant == "ens":
+        from e14_ens_backbone import ens_all
+        cdf = ens_all()
+    else:
+        cdf = HY.chronos_all()
     aug = build_cache()
     frames, diag = [], []
     for z, f, _, orig in P.all_tasks():
@@ -180,7 +216,7 @@ def main():
         avail = set(cdf.loc[cdf.sector == z, "origin"])
         tr = [t for t in HY.season_origins(z, h0) if t <= lim and t in avail]
         X, Cq, Pp, Y, CF = assemble(z, h0, tr, cdf, aug, bucket, lim, fault_aug)
-        head = train_racer(X, Cq, Pp, Y, CF, z, use_cf)
+        head = train_racer(X, Cq, Pp, Y, CF, z, use_cf, assemble.last_T)
         te = [t for t in orig if t in avail]
         k, x, c, p, _ = HY.build_xy(z, h0, te, cdf, bucket, True)
         with torch.no_grad():

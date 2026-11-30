@@ -103,7 +103,7 @@ for ctrl, col, pts in series:
     ax.plot([p[0] for p in xy], [p[1] for p in xy], "-o", color=col, lw=1.8, ms=5, label=lab[ctrl], zorder=4)
     for (w, s), (_, k) in zip(xy, pts):
         off = {("Physics", "−6"): (6, 4), ("Physics", "−3"): (-6, 8), ("Physics", "0"): (-10, 8), ("Chronos-BPT", "0"): (6, 2),
-               ("Chronos-BPT", "+1.5"): (-38, -8), ("Chronos-BPT", "+3"): (-34, -4), ("RACER-Irr", "0"): (6, 0), ("RACER-Irr", "+3"): (-36, -4),
+               ("Chronos-BPT", "+1.5"): (-38, -8), ("Chronos-BPT", "+3"): (-34, -4), ("RACER-Irr", "0"): (-46, 2), ("RACER-Irr", "+3"): (8, -4),
                ("Ensemble-BPT", "0"): (6, 6), ("Ensemble-BPT", "+3"): (-64, 10)}[(ctrl, k)]
         ax.annotate(f"κ = {k}", (w, s), xytext=off, textcoords="offset points", fontsize=6.5, color=col)
 ax.set_ylim(0, 4500)

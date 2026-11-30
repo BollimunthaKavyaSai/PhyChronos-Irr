@@ -46,11 +46,11 @@ def fit_sim_b(h, end=None):
     return m
 
 
-def fit_bucket(z, h, start, end):
+def fit_bucket(z, h, start, end, mode="dual"):
     ts = h.loc[start:end - pd.Timedelta(hours=H)].index
     ts = ts[h["sm"].reindex(ts).notna().values]
     _, th0, I, E, Y = PH.arrays(h, ts)
-    m, _ = PH.fit(z, th0, I, E, Y)
+    m, _ = PH.fit(z, th0, I, E, Y, mode=mode)
     return m
 
 
@@ -61,6 +61,20 @@ class Plant:
         self.drain = 0.0
 
     def step(self, th, liters, et0, hour):
+        if self.kind == "S":
+            # single-store bucket plant: no fast store, no redistribution or retention, no probe thermal term
+            p = PH.params_dict(self.m)
+            if not hasattr(self, "s"):
+                self.s = th
+            S = np.clip((self.m.SP - self.s) / (self.m.SP - self.m.PWP), 0, 1)
+            G = np.clip((self.s - self.m.PWP) / (self.m.MADP - self.m.PWP), 0, 1)
+            dr = max(self.s - self.m.FC, 0) * p["d"]
+            self.drain += dr
+            self.s = float(np.clip(self.s + p["alpha"] * liters * S - p["c"] * et0 * G - dr, 0, 100))
+            if self.noise:
+                self.s += rng.normal(0, 0.3)
+            self.lit_hist.append(liters)
+            return float(np.clip(self.s, 0, 100))
         if self.kind == "A":
             # dual-store plant (true moisture, no probe thermal artefact)
             p = PH.params_dict(self.m)

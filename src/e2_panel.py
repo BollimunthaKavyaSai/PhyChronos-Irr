@@ -35,7 +35,33 @@ def hourly(z):
     h = d.resample("h").agg(agg)
     h["sm_obs_frac"] = h["sm_observed"] / 6
     h["sector"] = z
+    # helpers for strictly causal covariate filling (see causal_ctx)
+    h["ec_isnan"] = h["ec"].isna()
+    h["ec_ffill"] = h["ec"].ffill()
     return h
+
+
+def causal_ctx(ctx):
+    """Make a context window strictly causal for the EC covariate.
+
+    Covariate gaps are filled by linear interpolation over the whole series. Inside a gap that closes
+    before the origin this uses only past data, but a gap that is still open at the origin (the last
+    row of the window) would borrow the next reading after the origin. Here the trailing open gap is
+    replaced by the last observed value (forward fill), so no information after the origin is used."""
+    import os
+    if os.environ.get("CAUSAL_EC", "0") != "1":
+        return ctx
+    if "ec_isnan" not in ctx or len(ctx) == 0 or not bool(ctx["ec_isnan"].iloc[-1]):
+        return ctx
+    isn = ctx["ec_isnan"].values
+    k = len(isn) - 1
+    while k >= 0 and isn[k]:
+        k -= 1
+    ctx = ctx.copy()
+    ff = ctx["ec_ffill"].values[k + 1:]
+    cur = ctx["ec"].values[k + 1:]
+    ctx.iloc[k + 1:, ctx.columns.get_loc("ec")] = np.where(np.isnan(ff), cur, ff)
+    return ctx
 
 
 def sm_filled(h):

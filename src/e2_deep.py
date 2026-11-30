@@ -39,14 +39,26 @@ def prep(h):
 def windows(h, ends, mu, sd):
     X, Xm, Y, Ym = [], [], [], []
     vals = ((h[FEATS] - mu) / sd).values.astype(np.float32)
+    jec = FEATS.index("ec")
+    ec_ff = ((h["ec_ffill"].fillna(h["ec"]) - mu["ec"]) / sd["ec"]).values.astype(np.float32)
+    isn = h["ec_isnan"].values
     marks = time_marks(h.index)
     pos = {t: i for i, t in enumerate(h.index)}
     for t in ends:
         i = pos.get(t)
         if i is None or i - SEQ + 1 < 0 or i + H >= len(h):
             continue
-        X.append(vals[i - SEQ + 1:i + 1]); Xm.append(marks[i - SEQ + 1:i + 1])
-        Y.append(vals[i - LABEL + 1:i + H + 1]); Ym.append(marks[i - LABEL + 1:i + H + 1])
+        x = vals[i - SEQ + 1:i + 1].copy(); y = vals[i - LABEL + 1:i + H + 1].copy()
+        if isn[i] and __import__("os").environ.get("CAUSAL_EC", "0") == "1":   # open EC gap: forward-fill (causal)
+            k = i
+            while k > i - SEQ and isn[k]:
+                k -= 1
+            n_open = i - k
+            x[-n_open:, jec] = ec_ff[i - n_open + 1:i + 1]
+            m = min(n_open, LABEL)
+            y[LABEL - m:LABEL, jec] = ec_ff[i - m + 1:i + 1]
+        X.append(x); Xm.append(marks[i - SEQ + 1:i + 1])
+        Y.append(y); Ym.append(marks[i - LABEL + 1:i + H + 1])
     if not X:
         return None
     return [torch.tensor(np.stack(a)) for a in (X, Xm, Y, Ym)]

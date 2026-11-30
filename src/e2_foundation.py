@@ -41,6 +41,7 @@ def run_chronos2(items, covariates):
         ctx_rows, fut_rows = [], []
         for j, (z, k, t, ctx, fut) in enumerate(chunk):
             iid = f"{i + j}"
+            ctx = P.causal_ctx(ctx)
             c = pd.DataFrame({"item_id": iid, "timestamp": ctx.index, "target": ctx["sm_f"].values})
             if covariates:
                 for cv in P.COVS_PAST:

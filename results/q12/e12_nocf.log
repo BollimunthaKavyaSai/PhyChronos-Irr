@@ -1,0 +1,28 @@
+S1 f0 done (train 528)
+S1 f1 done (train 732)
+S1 f2 done (train 920)
+S1 f3 done (train 1110)
+S2 f0 done (train 1042)
+S2 f1 done (train 1240)
+S2 f2 done (train 1380)
+S2 f3 done (train 1570)
+S4 f0 done (train 936)
+S4 f1 done (train 1234)
+S4 f2 done (train 1480)
+S4 f3 done (train 1780)
+S5 f0 done (train 862)
+S5 f1 done (train 966)
+S5 f2 done (train 1240)
+S5 f3 done (train 1536)
+dose    0     30    60    120   240
+sector                             
+1       0.0  0.41  0.73  1.07  1.17
+2       0.0  0.48  0.95  1.53  2.28
+4       0.0  0.15  0.31  0.55  0.95
+5       0.0  1.70  3.10  3.34  2.33
+        monotone_frac  pre_dose_leak
+sector                              
+1               0.088          0.369
+2               0.200          0.028
+4               0.923          0.016
+5               0.000          0.005

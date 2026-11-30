@@ -64,7 +64,7 @@ ax1.legend(fontsize=7.5, loc="upper right", ncol=2)
 lab = {("Physics", -6.0): (6, 12, "left"), ("Physics", -4.5): (0, -18, "center"), ("Physics", -3.0): (0, -18, "center"),
        ("Physics", -1.5): (0, -18, "center"), ("Physics", 0.0): (0, -18, "center"),
        ("Chronos-BPT", 0.0): (8, 6, "left"), ("Chronos-BPT", 1.5): (-10, -4, "right"), ("Chronos-BPT", 3.0): (-10, -12, "right"),
-       ("RACER-Irr", 0.0): (8, 0, "left"), ("RACER-Irr", 1.5): (-10, -6, "right"), ("RACER-Irr", 3.0): (8, -20, "left")}
+       ("RACER-Irr", 0.0): (8, 0, "left"), ("RACER-Irr", 1.5): (-10, -6, "right"), ("RACER-Irr", 3.0): (8, 10, "left")}
 for (c, k), (dx, dy, ha) in lab.items():
     row = T[(T.controller == c) & (T.kappa == k)].iloc[0]
     ax2.annotate(f"κ = {k:+g}", (row.water_L / 1000, row.stress_h), xytext=(dx, dy), textcoords="offset points",

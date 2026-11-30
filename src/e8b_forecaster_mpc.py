@@ -50,7 +50,7 @@ def pipe():
 
 def chronos_batch(hs, t, cands):
     """Chronos-2+cov quantiles [K,H,9] for candidate future-liters vectors."""
-    ctx = hs.loc[t - pd.Timedelta(hours=CTX - 1): t]
+    ctx = P.causal_ctx(hs.loc[t - pd.Timedelta(hours=CTX - 1): t])
     fut = hs.loc[t + pd.Timedelta(hours=1): t + pd.Timedelta(hours=H)]
     cr, fr = [], []
     for k, lit in enumerate(cands):
@@ -278,11 +278,29 @@ def run(z, plant_kind, ctrl, h, plant_model, ctx):
 
 
 PLANT_LOSO = "--plant-loso" in sys.argv
+PLANT_SINGLE = "--plant-single" in sys.argv     # structurally different plant: single-store bucket, full season
 PERTURB = sys.argv[sys.argv.index("--perturb") + 1] if "--perturb" in sys.argv else ""
 LOSO_FITS = {}
 
 
+
+def q10_claim(key):
+    """Work-sharing guard for run_queue10: skip a job another lane has already started."""
+    import os
+    d = C.RESULTS / "q10" / "claims"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / key
+    try:
+        fd = os.open(str(f), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.close(fd)
+        return True
+    except FileExistsError:
+        print(f"skip {key}: claimed by another lane", flush=True)
+        return False
+
 def main():
+    if (TAG.startswith("_sens_") or "racerchrono" in TAG) and not q10_claim("e8b" + TAG + ("_noise" if NOISE else "")):
+        return
     torch.manual_seed(C.SEED)
     if PLANT_LOSO:
         for o in C.PRIMARY_SECTORS:
@@ -322,7 +340,7 @@ def main():
             avail = set(cdf.loc[cdf.sector == z, "origin"])
             tr = [t for t in HY.season_origins(z, h) if t <= lim and t in avail]
             X, Cq, Pp, Y, CF = RC.assemble(z, h, tr, cdf, build_cache(), bucket, lim)
-            ctx["racer"] = RC.train_racer(X, Cq, Pp, Y, CF, z, True)
+            ctx["racer"] = RC.train_racer(X, Cq, Pp, Y, CF, z, True, RC.assemble.last_T)
         if "EDML" in CTRLS:
             ctx["edml"] = E8.fit_edml(h, a, tr_end)
             ctx["fixed_min"] = h.loc[a:tr_end, "irr_min"].sum() / max((tr_end - a).days, 1)
@@ -333,7 +351,7 @@ def main():
             med = {k: float(np.median([d[k] for d in others])) for k in others[0]}
             plants = {"A": PH.Bucket(z, init=med)}
         else:
-            plants = {"A": E8.fit_bucket(z, h, a, b), "B": E8.fit_sim_b(h)}
+            plants = ({"S": E8.fit_bucket(z, h, a, b, "single")} if PLANT_SINGLE else {"A": E8.fit_bucket(z, h, a, b), "B": E8.fit_sim_b(h)})
         for pk, pm in plants.items():
             if pk not in PLANTS:
                 continue
