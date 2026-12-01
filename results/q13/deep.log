@@ -1,0 +1,35 @@
+  DLinear fold 0: train 5630 val 997 best val 0.0726 epochs 6
+  DLinear fold 1: train 6824 val 1206 best val 0.0668 epochs 7
+  DLinear fold 2: train 8051 val 1423 best val 0.0590 epochs 3
+  DLinear fold 3: train 9350 val 1651 best val 0.0553 epochs 5
+DLinear: done in 21s
+  PatchTST fold 0: train 5630 val 997 best val 0.0723 epochs 5
+  PatchTST fold 1: train 6824 val 1206 best val 0.0637 epochs 4
+  PatchTST fold 2: train 8051 val 1423 best val 0.0576 epochs 4
+  PatchTST fold 3: train 9350 val 1651 best val 0.0527 epochs 6
+PatchTST: done in 33064s
+  iTransformer fold 0: train 5630 val 997 best val 0.0773 epochs 7
+  iTransformer fold 1: train 6824 val 1206 best val 0.0697 epochs 3
+  iTransformer fold 2: train 8051 val 1423 best val 0.0627 epochs 5
+  iTransformer fold 3: train 9350 val 1651 best val 0.0517 epochs 11
+iTransformer: done in 665s
+  TimeXer fold 0: train 5630 val 997 best val 0.0674 epochs 10
+  TimeXer fold 1: train 6824 val 1206 best val 0.0602 epochs 5
+  TimeXer fold 2: train 8051 val 1423 best val 0.0592 epochs 6
+  TimeXer fold 3: train 9350 val 1651 best val 0.0522 epochs 5
+TimeXer: done in 844s
+  TiDE fold 0: train 5630 val 997 best val 0.0733 epochs 10
+  TiDE fold 1: train 6824 val 1206 best val 0.0663 epochs 12
+  TiDE fold 2: train 8051 val 1423 best val 0.0609 epochs 8
+  TiDE fold 3: train 9350 val 1651 best val 0.0543 epochs 11
+TiDE: done in 4141s
+  TSMixer fold 0: train 5630 val 997 best val 0.0750 epochs 5
+  TSMixer fold 1: train 6824 val 1206 best val 0.0745 epochs 4
+  TSMixer fold 2: train 8051 val 1423 best val 0.0710 epochs 7
+  TSMixer fold 3: train 9350 val 1651 best val 0.0648 epochs 6
+TSMixer: done in 201s
+  LSTM fold 0: train 5630 val 997 best val 0.0843 epochs 7
+  LSTM fold 1: train 6824 val 1206 best val 0.0674 epochs 8
+  LSTM fold 2: train 8051 val 1423 best val 0.0866 epochs 3
+  LSTM fold 3: train 9350 val 1651 best val 0.0854 epochs 3
+LSTM: done in 2242s

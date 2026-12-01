@@ -1,0 +1,28 @@
+S1 f0 done
+S1 f1 done
+S1 f2 done
+S1 f3 done
+S2 f0 done
+S2 f1 done
+S2 f2 done
+S2 f3 done
+S4 f0 done
+S4 f1 done
+S4 f2 done
+S4 f3 done
+S5 f0 done
+S5 f1 done
+S5 f2 done
+S5 f3 done
+model                      frac
+Chronos-2+cov (zero-shot)  NaN     3.550
+PhyChronos-Irr             0.10    3.603
+                           0.25    3.567
+                           0.50    3.534
+                           0.75    3.547
+                           1.00    3.587
+XGBoost-delta              0.10    4.693
+                           0.25    4.419
+                           0.50    4.408
+                           0.75    4.306
+                           1.00    4.223

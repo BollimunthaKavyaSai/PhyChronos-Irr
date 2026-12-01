@@ -1,0 +1,16 @@
+S1 f0: n_train 264 val pinball 1.375 mean gate w(FM) 1.00
+S1 f1: n_train 366 val pinball 2.237 mean gate w(FM) 1.00
+S1 f2: n_train 460 val pinball 2.255 mean gate w(FM) 1.00
+S1 f3: n_train 555 val pinball 2.180 mean gate w(FM) 1.00
+S2 f0: n_train 521 val pinball 1.921 mean gate w(FM) 1.00
+S2 f1: n_train 620 val pinball 1.648 mean gate w(FM) 1.00
+S2 f2: n_train 690 val pinball 1.366 mean gate w(FM) 1.00
+S2 f3: n_train 785 val pinball 0.982 mean gate w(FM) 1.00
+S4 f0: n_train 468 val pinball 1.451 mean gate w(FM) 1.00
+S4 f1: n_train 617 val pinball 1.413 mean gate w(FM) 1.00
+S4 f2: n_train 740 val pinball 1.262 mean gate w(FM) 1.00
+S4 f3: n_train 890 val pinball 1.046 mean gate w(FM) 1.00
+S5 f0: n_train 431 val pinball 1.850 mean gate w(FM) 1.00
+S5 f1: n_train 483 val pinball 1.444 mean gate w(FM) 1.00
+S5 f2: n_train 620 val pinball 0.722 mean gate w(FM) 1.00
+S5 f3: n_train 768 val pinball 0.708 mean gate w(FM) 1.00

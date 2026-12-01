@@ -299,7 +299,7 @@ def q10_claim(key):
         return False
 
 def main():
-    if (TAG.startswith("_sens_") or "racerchrono" in TAG) and not q10_claim("e8b" + TAG + ("_noise" if NOISE else "")):
+    if (TAG.startswith("_sens_") or "racerchrono" in TAG or "plantloso" in TAG) and not q10_claim("q13_e8b" + TAG + ("_noise" if NOISE else "")):
         return
     torch.manual_seed(C.SEED)
     if PLANT_LOSO:

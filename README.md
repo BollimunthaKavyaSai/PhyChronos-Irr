@@ -32,6 +32,8 @@ The foundation models are downloaded automatically from Hugging Face on first us
 
 After the first download, set `HF_HUB_OFFLINE=1` to run offline. Run every script from inside `src/`. The scripts find all paths relative to this folder.
 
+Set `CAUSAL_EC=1` for every run. With this setting, an EC (electrical conductivity) gap that is still open at a forecast origin is forward-filled from the last observation instead of being interpolated towards a later reading, so no model input uses information from after the origin. All results in the paper were produced with `CAUSAL_EC=1`; `src/run_queue13.sh` reruns every affected experiment in this mode.
+
 ## Scripts
 
 | Step / experiment | Script(s) | Main outputs |
@@ -49,8 +51,8 @@ After the first download, set `HF_HUB_OFFLINE=1` to run offline. Run every scrip
 | E7: conformal calibration | `e7_conformal.py <models>` | `results/e7/` |
 | E8: closed-loop control (simulators, reference controllers) | `e8_control.py --validate`, `e8_refs.py` | `results/e8/` |
 | C3/C4: same planner with different forecasters, BPT, risk sweep, noise | `e8b_forecaster_mpc.py [--ctrls ...] [--plants A] [--kappa k] [--noise] [--tag t]`, `e8b_summary.py`, `e8_pareto.py` | `results/e8/` |
-| E8: independently calibrated plant (simulator sensitivity check) | `e8b_forecaster_mpc.py --plant-loso --plants A --ctrls Fixed-interval,Hysteresis,EDML,Physics,Chronos-2,Chronos-BPT,RACER-Irr --tag _plantloso` | `results/e8/e8b_results_plantloso*.csv` (Tables 19 and 21); add `--kappa k` for the risk sweep |
-| E8: sensitivity of BPT to physics-model errors | `e8b_forecaster_mpc.py --plants A --ctrls Chronos-BPT --perturb alpha*0.5 --tag _sens_alphax0.5` (also `alpha*2`, `c*0.7`, `c*1.4`, `d*0.5`, `d*2`, `r=0.2`, `r=0.9`, `beta=0.2`, `beta=0.9`) | `results/e8/e8b_results_sens_*.csv` (Table 22) |
+| E8: independently calibrated plant (simulator sensitivity check) | `e8b_forecaster_mpc.py --plant-loso --plants A --ctrls Fixed-interval,Hysteresis,EDML,Physics,Chronos-2,Chronos-BPT,RACER-Irr --tag _plantloso` | `results/e8/e8b_results_plantloso*.csv` (Tables 24 and 21); add `--kappa k` for the risk sweep |
+| E8: sensitivity of BPT to physics-model errors | `e8b_forecaster_mpc.py --plants A --ctrls Chronos-BPT --perturb alpha*0.5 --tag _sens_alphax0.5` (also `alpha*2`, `c*0.7`, `c*1.4`, `d*0.5`, `d*2`, `r=0.2`, `r=0.9`, `beta=0.2`, `beta=0.9`) | `results/e8/e8b_results_sens_*.csv` (Table 25) |
 | E13: Ensemble-BPT (BPT on the five-TSFM ensemble) | `e13_ensemble.py` (benchmark and bootstrap), `run_queue9.sh` (closed loop, `--ctrls Ensemble-BPT`) | `results/e2/e13_ensemble_stats.csv`, `results/e2/preds/TSFM-Ensemble.csv.gz`, `results/e8/e8b_results_*ensbpt*.csv` |
 | E14: ensemble backbone for the fusion heads | `e14_ens_backbone.py <chronos2|tirex|moirai2|timesfm>`, then `e3_hybrid.py --backbone-ens --name PhyChronos-Irr-Ens` and `e12_racer.py ens` | `results/e14/`, `results/e2/preds/PhyChronos-Irr-Ens.csv.gz`, `results/e2/preds/RACER-Irr-Ens.csv.gz` |
 | E10: data efficiency | `e10_data_efficiency.py` | `results/e10_data_efficiency.csv` |

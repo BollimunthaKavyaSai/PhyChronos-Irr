@@ -1,0 +1,2 @@
+  TiDE fold 0: train 5630 val 997 best val 0.0755 epochs 6
+  TiDE fold 1: train 6824 val 1206 best val 0.0678 epochs 8

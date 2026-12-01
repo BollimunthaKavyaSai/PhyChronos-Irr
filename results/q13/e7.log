@@ -1,0 +1,29 @@
+            model       method  coverage  width  cov_h1_6  cov_h19_24  worst_sector_cov  interval_score
+        XGBoost-Q Uncalibrated     0.676  8.750     0.731       0.677             0.614          18.566
+        XGBoost-Q    Split-CQR     0.866 14.044     0.871       0.843             0.840          18.338
+        XGBoost-Q  Rolling-CQR     0.799 11.942     0.800       0.793             0.781          17.806
+        XGBoost-Q       ACI-QT     0.797 11.750     0.803       0.791             0.789          17.609
+        Chronos-2 Uncalibrated     0.801  8.480     0.807       0.811             0.748          14.009
+        Chronos-2    Split-CQR     0.874 11.098     0.878       0.839             0.829          14.898
+        Chronos-2  Rolling-CQR     0.796  8.821     0.799       0.786             0.782          14.189
+        Chronos-2       ACI-QT     0.802  8.844     0.808       0.795             0.784          14.104
+      TimesFM-2.5 Uncalibrated     0.809  8.945     0.801       0.822             0.754          14.368
+      TimesFM-2.5    Split-CQR     0.860 10.961     0.867       0.813             0.773          15.307
+      TimesFM-2.5  Rolling-CQR     0.779  8.793     0.800       0.760             0.760          14.556
+      TimesFM-2.5       ACI-QT     0.795  8.909     0.806       0.784             0.766          14.416
+       Moirai-2.0 Uncalibrated     0.811  8.988     0.812       0.818             0.805          14.219
+       Moirai-2.0    Split-CQR     0.863 11.128     0.869       0.808             0.837          15.208
+       Moirai-2.0  Rolling-CQR     0.786  8.823     0.798       0.772             0.776          14.455
+       Moirai-2.0       ACI-QT     0.799  8.914     0.804       0.786             0.795          14.345
+            TiRex Uncalibrated     0.835  9.333     0.830       0.840             0.811          14.029
+            TiRex    Split-CQR     0.856 10.615     0.885       0.785             0.819          14.785
+            TiRex  Rolling-CQR     0.784  8.682     0.800       0.767             0.778          14.206
+            TiRex       ACI-QT     0.798  8.794     0.807       0.786             0.782          14.106
+   PhyChronos-Irr Uncalibrated     0.757  8.390     0.791       0.753             0.690          15.037
+   PhyChronos-Irr    Split-CQR     0.873 12.110     0.876       0.828             0.847          15.830
+   PhyChronos-Irr  Rolling-CQR     0.798  9.725     0.800       0.790             0.775          15.076
+   PhyChronos-Irr       ACI-QT     0.809  9.666     0.813       0.803             0.787          14.884
+PhyChronos-Irr-FA Uncalibrated     0.829 10.589     0.873       0.802             0.743          15.908
+PhyChronos-Irr-FA    Split-CQR     0.903 14.228     0.896       0.884             0.845          17.355
+PhyChronos-Irr-FA  Rolling-CQR     0.803 10.883     0.794       0.800             0.794          16.124
+PhyChronos-Irr-FA       ACI-QT     0.811 10.887     0.814       0.807             0.792          15.962
