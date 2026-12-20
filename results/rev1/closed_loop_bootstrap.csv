@@ -1,0 +1,217 @@
+plant,set,reference,controller,water_ref_L,water_L,dWater_pct,dWater_lo,dWater_hi,p_water,stress_ref_h,stress_h,dStress_h,dStress_lo,dStress_hi,p_stress
+A,all,Hysteresis,Hysteresis-MADP,51906,56994,9.8,2.5,17.5,1.0,1366,65,-1301,-1368,-1301,0.0
+A,all,Hysteresis,Fixed-interval,51906,8858,-82.9,-85.8,-78.0,0.0,1366,4535,3169,3068,3542,1.0
+A,all,Hysteresis,EDML,51906,8602,-83.4,-87.5,-76.5,0.0,1366,3705,2339,2356,2490,1.0
+A,all,Hysteresis,Chronos-2,51906,2355,-95.5,-98.4,-91.2,0.0,1366,3928,2562,2271,3145,1.0
+A,all,Hysteresis,Physics,51906,54033,4.1,-14.4,28.9,0.5855,1366,54,-1312,-1381,-1311,0.0
+A,all,Hysteresis,Chronos-BPT,51906,35466,-31.7,-44.0,-12.5,0.003,1366,645,-721,-861,-631,0.0
+A,all,Hysteresis,Ensemble-BPT,51906,34209,-34.1,-44.9,-13.3,0.0025,1366,768,-598,-778,-445,0.0
+A,all,Hysteresis,RACER-Irr,51906,32379,-37.6,-48.2,-19.8,0.0,1366,1331,-35,-250,192,0.424
+A,S1+S2+S4,Hysteresis,Hysteresis-MADP,51282,51282,0.0,0.0,0.0,1.0,25,25,0,0,0,1.0
+A,S1+S2+S4,Hysteresis,Fixed-interval,51282,8071,-84.3,-87.0,-79.2,0.0,25,3194,3169,3073,3542,1.0
+A,S1+S2+S4,Hysteresis,EDML,51282,8602,-83.2,-87.5,-75.9,0.0,25,2364,2339,2359,2490,1.0
+A,S1+S2+S4,Hysteresis,Chronos-2,51282,231,-99.5,-100.0,-99.2,0.0,25,3263,3238,3218,3544,1.0
+A,S1+S2+S4,Hysteresis,Physics,51282,49797,-2.9,-19.8,24.4,0.376,25,16,-9,-14,-5,0.0
+A,S1+S2+S4,Hysteresis,Chronos-BPT,51282,32142,-37.3,-47.9,-18.1,0.002,25,461,436,390,532,1.0
+A,S1+S2+S4,Hysteresis,Ensemble-BPT,51282,31317,-38.9,-48.5,-17.9,0.0,25,440,415,376,506,1.0
+A,S1+S2+S4,Hysteresis,RACER-Irr,51282,29139,-43.2,-51.3,-26.5,0.0005,25,1261,1236,1058,1495,1.0
+A,S5,Hysteresis,Hysteresis-MADP,624,5712,815.4,219.2,1550.1,0.9995,1341,40,-1301,-1368,-1300,0.0
+A,S5,Hysteresis,Fixed-interval,624,787,26.1,9.3,82.2,0.995,1341,1341,0,0,0,1.0
+A,S5,Hysteresis,EDML,624,0,-100.0,-100.0,-100.0,0.0,1341,1341,0,0,0,1.0
+A,S5,Hysteresis,Chronos-2,624,2124,240.4,28.5,700.0,0.989,1341,665,-676,-1071,-316,0.0
+A,S5,Hysteresis,Physics,624,4236,578.8,358.9,752.6,1.0,1341,38,-1303,-1368,-1301,0.0
+A,S5,Hysteresis,Chronos-BPT,624,3324,432.7,164.3,733.9,1.0,1341,184,-1157,-1300,-1110,0.0
+A,S5,Hysteresis,Ensemble-BPT,624,2892,363.5,189.3,483.3,1.0,1341,328,-1013,-1207,-895,0.0
+A,S5,Hysteresis,RACER-Irr,624,3240,419.2,226.5,586.2,1.0,1341,70,-1271,-1368,-1262,0.0
+A,all,Hysteresis-MADP,Hysteresis,56994,51906,-8.9,-14.7,-2.3,0.002,65,1366,1301,1302,1367,1.0
+A,all,Hysteresis-MADP,Fixed-interval,56994,8858,-84.5,-86.9,-79.9,0.0,65,4535,4470,4413,4895,1.0
+A,all,Hysteresis-MADP,EDML,56994,8602,-84.9,-88.7,-78.2,0.0,65,3705,3640,3698,3855,1.0
+A,all,Hysteresis-MADP,Chronos-2,56994,2355,-95.9,-98.4,-92.2,0.0,65,3928,3863,3657,4467,1.0
+A,all,Hysteresis-MADP,Physics,56994,54033,-5.2,-20.9,18.3,0.295,65,54,-11,-16,-6,0.0
+A,all,Hysteresis-MADP,Chronos-BPT,56994,35466,-37.8,-48.2,-22.2,0.0005,65,645,580,490,720,1.0
+A,all,Hysteresis-MADP,Ensemble-BPT,56994,34209,-40.0,-49.7,-21.6,0.0,65,768,703,572,895,1.0
+A,all,Hysteresis-MADP,RACER-Irr,56994,32379,-43.2,-51.9,-29.0,0.0,65,1331,1266,1091,1546,1.0
+A,S1+S2+S4,Hysteresis-MADP,Hysteresis,51282,51282,0.0,0.0,0.0,1.0,25,25,0,0,0,1.0
+A,S1+S2+S4,Hysteresis-MADP,Fixed-interval,51282,8071,-84.3,-87.1,-79.4,0.0,25,3194,3169,3066,3543,1.0
+A,S1+S2+S4,Hysteresis-MADP,EDML,51282,8602,-83.2,-87.3,-76.4,0.0,25,2364,2339,2354,2490,1.0
+A,S1+S2+S4,Hysteresis-MADP,Chronos-2,51282,231,-99.5,-100.0,-99.2,0.0,25,3263,3238,3224,3545,1.0
+A,S1+S2+S4,Hysteresis-MADP,Physics,51282,49797,-2.9,-19.0,24.3,0.3565,25,16,-9,-14,-5,0.0
+A,S1+S2+S4,Hysteresis-MADP,Chronos-BPT,51282,32142,-37.3,-48.2,-18.0,0.0005,25,461,436,387,533,1.0
+A,S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,51282,31317,-38.9,-48.2,-17.5,0.0005,25,440,415,376,505,1.0
+A,S1+S2+S4,Hysteresis-MADP,RACER-Irr,51282,29139,-43.2,-52.1,-26.4,0.0,25,1261,1236,1073,1514,1.0
+A,S5,Hysteresis-MADP,Hysteresis,5712,624,-89.1,-94.0,-68.6,0.0015,40,1341,1301,1301,1368,1.0
+A,S5,Hysteresis-MADP,Fixed-interval,5712,787,-86.2,-91.4,-57.8,0.003,40,1341,1301,1300,1368,1.0
+A,S5,Hysteresis-MADP,EDML,5712,0,-100.0,-100.0,-100.0,0.0,40,1341,1301,1300,1367,1.0
+A,S5,Hysteresis-MADP,Chronos-2,5712,2124,-62.8,-88.3,22.0,0.0505,40,665,625,279,1044,1.0
+A,S5,Hysteresis-MADP,Physics,5712,4236,-25.8,-58.3,74.7,0.1535,40,38,-2,-5,0,0.073
+A,S5,Hysteresis-MADP,Chronos-BPT,5712,3324,-41.8,-71.9,8.9,0.0415,40,184,144,58,233,1.0
+A,S5,Hysteresis-MADP,Ensemble-BPT,5712,2892,-49.4,-75.4,16.7,0.043,40,328,288,143,446,1.0
+A,S5,Hysteresis-MADP,RACER-Irr,5712,3240,-43.3,-71.2,29.4,0.052,40,70,30,-4,70,0.9135
+A-ind,all,Hysteresis,Hysteresis-MADP,54660,66684,22.0,18.2,31.2,1.0,1391,287,-1104,-1368,-864,0.0
+A-ind,all,Hysteresis,Fixed-interval,54660,8858,-83.8,-86.0,-79.5,0.0,1391,4183,2792,2464,3363,1.0
+A-ind,all,Hysteresis,EDML,54660,9119,-83.3,-87.0,-77.5,0.0,1391,3353,1962,1663,2424,1.0
+A-ind,all,Hysteresis,Chronos-2,54660,10407,-81.0,-94.9,-60.7,0.0,1391,4081,2690,2397,3358,1.0
+A-ind,all,Hysteresis,Physics,54660,59508,8.9,-4.7,33.9,0.882,1391,270,-1121,-1393,-866,0.0
+A-ind,all,Hysteresis,Chronos-BPT,54660,37512,-31.4,-41.8,-14.2,0.0005,1391,1704,313,251,407,1.0
+A-ind,all,Hysteresis,Ensemble-BPT,54660,37290,-31.8,-42.1,-14.9,0.0015,1391,1754,363,315,452,1.0
+A-ind,all,Hysteresis,RACER-Irr,54660,36036,-34.1,-43.9,-17.9,0.002,1391,1925,534,252,834,1.0
+A-ind,S1+S2+S4,Hysteresis,Hysteresis-MADP,50556,50556,0.0,0.0,0.0,1.0,50,50,0,0,0,1.0
+A-ind,S1+S2+S4,Hysteresis,Fixed-interval,50556,8071,-84.0,-86.5,-80.1,0.0,50,2842,2792,2494,3345,1.0
+A-ind,S1+S2+S4,Hysteresis,EDML,50556,9119,-82.0,-86.3,-75.7,0.0,50,2012,1962,1666,2408,1.0
+A-ind,S1+S2+S4,Hysteresis,Chronos-2,50556,10395,-79.4,-94.6,-58.2,0.0,50,2740,2690,2414,3344,1.0
+A-ind,S1+S2+S4,Hysteresis,Physics,50556,46596,-7.8,-22.4,12.2,0.1805,50,33,-17,-41,-5,0.0
+A-ind,S1+S2+S4,Hysteresis,Chronos-BPT,50556,27984,-44.6,-53.8,-30.5,0.0,50,363,313,249,408,1.0
+A-ind,S1+S2+S4,Hysteresis,Ensemble-BPT,50556,27786,-45.0,-54.7,-31.1,0.0,50,413,363,312,448,1.0
+A-ind,S1+S2+S4,Hysteresis,RACER-Irr,50556,25740,-49.1,-57.1,-36.7,0.0,50,881,831,600,1094,1.0
+A-ind,S5,Hysteresis,Hysteresis-MADP,4104,16128,293.0,211.1,920.9,1.0,1341,237,-1104,-1368,-845,0.0
+A-ind,S5,Hysteresis,Fixed-interval,4104,787,-80.8,-84.6,-46.1,0.0025,1341,1341,0,0,0,1.0
+A-ind,S5,Hysteresis,EDML,4104,0,-100.0,-100.0,-100.0,0.0,1341,1341,0,0,0,1.0
+A-ind,S5,Hysteresis,Chronos-2,4104,12,-99.7,-100.0,-99.0,0.0,1341,1341,0,0,0,1.0
+A-ind,S5,Hysteresis,Physics,4104,12912,214.6,149.5,739.7,1.0,1341,237,-1104,-1368,-839,0.0
+A-ind,S5,Hysteresis,Chronos-BPT,4104,9528,132.2,74.4,529.1,1.0,1341,1341,0,0,0,1.0
+A-ind,S5,Hysteresis,Ensemble-BPT,4104,9504,131.6,75.9,561.6,1.0,1341,1341,0,0,0,1.0
+A-ind,S5,Hysteresis,RACER-Irr,4104,10296,150.9,91.4,542.3,1.0,1341,1044,-297,-466,-164,0.0
+A-ind,all,Hysteresis-MADP,Hysteresis,66684,54660,-18.0,-23.7,-15.4,0.0,287,1391,1104,840,1368,1.0
+A-ind,all,Hysteresis-MADP,Fixed-interval,66684,8858,-86.7,-88.3,-84.1,0.0,287,4183,3896,3583,4617,1.0
+A-ind,all,Hysteresis-MADP,EDML,66684,9119,-86.3,-89.2,-82.0,0.0,287,3353,3066,2738,3661,1.0
+A-ind,all,Hysteresis-MADP,Chronos-2,66684,10407,-84.4,-95.6,-69.4,0.0,287,4081,3794,3463,4587,1.0
+A-ind,all,Hysteresis-MADP,Physics,66684,59508,-10.8,-21.6,4.2,0.0665,287,270,-17,-40,-4,0.0
+A-ind,all,Hysteresis-MADP,Chronos-BPT,66684,37512,-43.7,-51.6,-33.9,0.0,287,1704,1417,1175,1740,1.0
+A-ind,all,Hysteresis-MADP,Ensemble-BPT,66684,37290,-44.1,-52.2,-33.5,0.0,287,1754,1467,1228,1784,1.0
+A-ind,all,Hysteresis-MADP,RACER-Irr,66684,36036,-46.0,-53.4,-36.4,0.0,287,1925,1638,1366,2054,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,Hysteresis,50556,50556,0.0,0.0,0.0,1.0,50,50,0,0,0,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,Fixed-interval,50556,8071,-84.0,-86.6,-79.7,0.0,50,2842,2792,2451,3361,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,EDML,50556,9119,-82.0,-86.1,-75.9,0.0,50,2012,1962,1666,2418,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,Chronos-2,50556,10395,-79.4,-94.9,-57.5,0.0,50,2740,2690,2405,3351,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,Physics,50556,46596,-7.8,-21.8,12.9,0.176,50,33,-17,-40,-5,0.0
+A-ind,S1+S2+S4,Hysteresis-MADP,Chronos-BPT,50556,27984,-44.6,-54.7,-31.3,0.0,50,363,313,246,410,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,50556,27786,-45.0,-54.3,-30.3,0.0,50,413,363,313,452,1.0
+A-ind,S1+S2+S4,Hysteresis-MADP,RACER-Irr,50556,25740,-49.1,-57.6,-36.2,0.0,50,881,831,610,1099,1.0
+A-ind,S5,Hysteresis-MADP,Hysteresis,16128,4104,-74.6,-90.8,-68.1,0.0,237,1341,1104,854,1368,1.0
+A-ind,S5,Hysteresis-MADP,Fixed-interval,16128,787,-95.1,-95.1,-95.1,0.0,237,1341,1104,828,1368,1.0
+A-ind,S5,Hysteresis-MADP,EDML,16128,0,-100.0,-100.0,-100.0,0.0,237,1341,1104,844,1368,1.0
+A-ind,S5,Hysteresis-MADP,Chronos-2,16128,12,-99.9,-100.0,-99.9,0.0,237,1341,1104,846,1368,1.0
+A-ind,S5,Hysteresis-MADP,Physics,16128,12912,-19.9,-30.4,-11.5,0.0,237,237,0,0,0,1.0
+A-ind,S5,Hysteresis-MADP,Chronos-BPT,16128,9528,-40.9,-50.3,-32.0,0.0,237,1341,1104,864,1368,1.0
+A-ind,S5,Hysteresis-MADP,Ensemble-BPT,16128,9504,-41.1,-50.6,-31.9,0.0,237,1341,1104,859,1368,1.0
+A-ind,S5,Hysteresis-MADP,RACER-Irr,16128,10296,-36.2,-46.8,-26.8,0.0,237,1044,807,601,1086,1.0
+C,all,Hysteresis,Hysteresis-MADP,43734,48990,12.0,0.2,22.2,0.9785,1366,100,-1266,-1368,-1236,0.0
+C,all,Hysteresis,Fixed-interval,43734,8858,-79.7,-83.5,-74.4,0.0,1366,4124,2758,2480,3363,1.0
+C,all,Hysteresis,EDML,43734,12166,-72.2,-78.1,-64.4,0.0,1366,2714,1348,1111,1733,1.0
+C,all,Hysteresis,Chronos-2,43734,144,-99.7,-100.0,-99.5,0.0,1366,4652,3286,3327,3546,1.0
+C,all,Hysteresis,Physics,43734,43272,-1.1,-21.2,14.4,0.2455,1366,91,-1275,-1379,-1244,0.0
+C,all,Hysteresis,Chronos-BPT,43734,23997,-45.1,-58.0,-33.4,0.0,1366,530,-836,-1045,-688,0.0
+C,all,Hysteresis,Ensemble-BPT,43734,22788,-47.9,-59.8,-38.0,0.0,1366,946,-420,-726,-177,0.0
+C,all,Hysteresis,RACER-Irr,43734,21360,-51.2,-63.2,-41.5,0.0,1366,819,-547,-779,-360,0.0
+C,S1+S2+S4,Hysteresis,Hysteresis-MADP,42966,42966,0.0,0.0,0.0,1.0,25,25,0,0,0,1.0
+C,S1+S2+S4,Hysteresis,Fixed-interval,42966,8071,-81.2,-84.9,-76.7,0.0,25,2783,2758,2496,3352,1.0
+C,S1+S2+S4,Hysteresis,EDML,42966,12166,-71.7,-77.9,-63.9,0.0,25,1373,1348,1125,1742,1.0
+C,S1+S2+S4,Hysteresis,Chronos-2,42966,132,-99.7,-100.0,-99.5,0.0,25,3311,3286,3317,3546,1.0
+C,S1+S2+S4,Hysteresis,Physics,42966,39732,-7.5,-24.8,7.9,0.097,25,17,-8,-12,-5,0.0
+C,S1+S2+S4,Hysteresis,Chronos-BPT,42966,21285,-50.5,-61.3,-39.4,0.0,25,279,254,203,355,1.0
+C,S1+S2+S4,Hysteresis,Ensemble-BPT,42966,20592,-52.1,-62.4,-41.4,0.0,25,270,245,189,350,1.0
+C,S1+S2+S4,Hysteresis,RACER-Irr,42966,18480,-57.0,-65.6,-49.5,0.0,25,724,699,553,952,1.0
+C,S5,Hysteresis,Hysteresis-MADP,768,6024,684.4,,,0.9785,1341,75,-1266,-1368,-1236,0.0
+C,S5,Hysteresis,Fixed-interval,768,787,2.5,-34.5,,0.8245,1341,1341,0,0,0,1.0
+C,S5,Hysteresis,EDML,768,0,-100.0,,,0.0,1341,1341,0,0,0,1.0
+C,S5,Hysteresis,Chronos-2,768,12,-98.4,,,0.0535,1341,1341,0,0,0,1.0
+C,S5,Hysteresis,Physics,768,3540,360.9,119.0,,1.0,1341,74,-1267,-1368,-1236,0.0
+C,S5,Hysteresis,Chronos-BPT,768,2712,253.1,-26.4,,0.9335,1341,251,-1090,-1313,-990,0.0
+C,S5,Hysteresis,Ensemble-BPT,768,2196,185.9,2.4,,0.977,1341,676,-665,-988,-464,0.0
+C,S5,Hysteresis,RACER-Irr,768,2880,275.0,,,0.936,1341,95,-1246,-1368,-1221,0.0
+C,all,Hysteresis-MADP,Hysteresis,48990,43734,-10.7,-18.2,-0.2,0.0235,100,1366,1266,1236,1368,1.0
+C,all,Hysteresis-MADP,Fixed-interval,48990,8858,-81.9,-85.0,-76.9,0.0,100,4124,4024,3853,4697,1.0
+C,all,Hysteresis-MADP,EDML,48990,12166,-75.2,-80.5,-67.2,0.0,100,2714,2614,2450,3077,1.0
+C,all,Hysteresis-MADP,Chronos-2,48990,144,-99.7,-100.0,-99.5,0.0,100,4652,4552,4633,4911,1.0
+C,all,Hysteresis-MADP,Physics,48990,43272,-11.7,-28.2,4.0,0.056,100,91,-9,-13,-6,0.0
+C,all,Hysteresis-MADP,Chronos-BPT,48990,23997,-51.0,-61.4,-40.9,0.0,100,530,430,287,634,1.0
+C,all,Hysteresis-MADP,Ensemble-BPT,48990,22788,-53.5,-63.5,-43.4,0.0,100,946,846,613,1168,1.0
+C,all,Hysteresis-MADP,RACER-Irr,48990,21360,-56.4,-65.7,-48.7,0.0,100,819,719,559,953,1.0
+C,S1+S2+S4,Hysteresis-MADP,Hysteresis,42966,42966,0.0,0.0,0.0,1.0,25,25,0,0,0,1.0
+C,S1+S2+S4,Hysteresis-MADP,Fixed-interval,42966,8071,-81.2,-84.8,-76.8,0.0,25,2783,2758,2473,3385,1.0
+C,S1+S2+S4,Hysteresis-MADP,EDML,42966,12166,-71.7,-78.3,-63.2,0.0,25,1373,1348,1129,1745,1.0
+C,S1+S2+S4,Hysteresis-MADP,Chronos-2,42966,132,-99.7,-100.0,-99.4,0.0,25,3311,3286,3329,3546,1.0
+C,S1+S2+S4,Hysteresis-MADP,Physics,42966,39732,-7.5,-25.7,7.8,0.109,25,17,-8,-12,-5,0.0
+C,S1+S2+S4,Hysteresis-MADP,Chronos-BPT,42966,21285,-50.5,-60.8,-39.4,0.0,25,279,254,205,354,1.0
+C,S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,42966,20592,-52.1,-62.2,-41.1,0.0,25,270,245,193,351,1.0
+C,S1+S2+S4,Hysteresis-MADP,RACER-Irr,42966,18480,-57.0,-65.8,-48.9,0.0,25,724,699,552,936,1.0
+C,S5,Hysteresis-MADP,Hysteresis,6024,768,-87.3,-100.0,-38.4,0.014,75,1341,1266,1235,1368,1.0
+C,S5,Hysteresis-MADP,Fixed-interval,6024,787,-86.9,-92.0,1.1,0.0255,75,1341,1266,1233,1368,1.0
+C,S5,Hysteresis-MADP,EDML,6024,0,-100.0,,,0.0,75,1341,1266,1227,1368,1.0
+C,S5,Hysteresis-MADP,Chronos-2,6024,12,-99.8,,,0.0,75,1341,1266,1235,1368,1.0
+C,S5,Hysteresis-MADP,Physics,6024,3540,-41.2,-70.0,116.7,0.1455,75,74,-1,-3,0,0.3055
+C,S5,Hysteresis-MADP,Chronos-BPT,6024,2712,-55.0,-90.9,-0.3,0.025,75,251,176,38,327,1.0
+C,S5,Hysteresis-MADP,Ensemble-BPT,6024,2196,-63.5,-89.5,25.0,0.0395,75,676,601,348,887,1.0
+C,S5,Hysteresis-MADP,RACER-Irr,6024,2880,-52.2,-90.2,16.7,0.0405,75,95,20,-2,41,0.729
+"A, weather-forecast error",all,Hysteresis,Chronos-2,51906,3345,-93.6,-96.1,-89.3,0.0,1366,3485,2119,1972,2490,1.0
+"A, weather-forecast error",all,Hysteresis,Physics,51906,53880,3.8,-15.0,31.3,0.5865,1366,54,-1312,-1381,-1311,0.0
+"A, weather-forecast error",all,Hysteresis,Chronos-BPT,51906,35397,-31.8,-44.4,-12.2,0.005,1366,626,-740,-873,-623,0.0
+"A, weather-forecast error",all,Hysteresis,Ensemble-BPT,51906,34167,-34.2,-45.7,-13.6,0.0025,1366,767,-599,-756,-450,0.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis,Chronos-2,51282,165,-99.7,-100.0,-99.4,0.0,25,3263,3238,3227,3544,1.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis,Physics,51282,49632,-3.2,-20.2,22.7,0.3635,25,16,-9,-13,-5,0.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis,Chronos-BPT,51282,32373,-36.9,-48.3,-16.5,0.0015,25,408,383,346,509,1.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis,Ensemble-BPT,51282,31251,-39.1,-48.8,-18.6,0.002,25,479,454,413,574,1.0
+"A, weather-forecast error",S5,Hysteresis,Chronos-2,624,3180,409.6,276.5,804.5,1.0,1341,222,-1119,-1345,-950,0.0
+"A, weather-forecast error",S5,Hysteresis,Physics,624,4248,580.8,364.1,812.5,1.0,1341,38,-1303,-1368,-1303,0.0
+"A, weather-forecast error",S5,Hysteresis,Chronos-BPT,624,3024,384.6,212.4,495.0,1.0,1341,218,-1123,-1266,-1071,0.0
+"A, weather-forecast error",S5,Hysteresis,Ensemble-BPT,624,2916,367.3,188.5,486.6,1.0,1341,288,-1053,-1225,-957,0.0
+"A, weather-forecast error",all,Hysteresis-MADP,Chronos-2,56994,3345,-94.1,-96.3,-90.5,0.0,65,3485,3420,3321,3831,1.0
+"A, weather-forecast error",all,Hysteresis-MADP,Physics,56994,53880,-5.5,-21.4,17.2,0.2655,65,54,-11,-16,-7,0.0
+"A, weather-forecast error",all,Hysteresis-MADP,Chronos-BPT,56994,35397,-37.9,-48.8,-20.5,0.0005,65,626,561,481,729,1.0
+"A, weather-forecast error",all,Hysteresis-MADP,Ensemble-BPT,56994,34167,-40.1,-49.5,-22.7,0.0,65,767,702,593,906,1.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis-MADP,Chronos-2,51282,165,-99.7,-100.0,-99.4,0.0,25,3263,3238,3215,3545,1.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis-MADP,Physics,51282,49632,-3.2,-19.4,23.0,0.358,25,16,-9,-13,-5,0.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis-MADP,Chronos-BPT,51282,32373,-36.9,-47.8,-17.6,0.0,25,408,383,346,510,1.0
+"A, weather-forecast error",S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,51282,31251,-39.1,-48.9,-18.5,0.0015,25,479,454,413,568,1.0
+"A, weather-forecast error",S5,Hysteresis-MADP,Chronos-2,5712,3180,-44.3,-65.6,58.2,0.1365,40,222,182,20,350,0.996
+"A, weather-forecast error",S5,Hysteresis-MADP,Physics,5712,4248,-25.6,-59.3,83.5,0.1775,40,38,-2,-5,0,0.0755
+"A, weather-forecast error",S5,Hysteresis-MADP,Chronos-BPT,5712,3024,-47.1,-73.6,30.5,0.0545,40,218,178,85,268,1.0
+"A, weather-forecast error",S5,Hysteresis-MADP,Ensemble-BPT,5712,2916,-48.9,-75.7,10.7,0.0385,40,288,248,125,390,1.0
+"A, rescaled π_b",all,Hysteresis,Chronos-BPT,51906,35136,-32.3,-44.6,-14.1,0.001,1366,676,-690,-828,-596,0.0
+"A, rescaled π_b",all,Hysteresis,Ensemble-BPT,51906,34374,-33.8,-46.2,-14.3,0.0015,1366,864,-502,-690,-342,0.0
+"A, rescaled π_b",S1+S2+S4,Hysteresis,Chronos-BPT,51282,31812,-38.0,-47.9,-20.0,0.0015,25,492,467,411,575,1.0
+"A, rescaled π_b",S1+S2+S4,Hysteresis,Ensemble-BPT,51282,31482,-38.6,-48.8,-19.6,0.001,25,536,511,462,614,1.0
+"A, rescaled π_b",S5,Hysteresis,Chronos-BPT,624,3324,432.7,163.3,745.0,1.0,1341,184,-1157,-1295,-1115,0.0
+"A, rescaled π_b",S5,Hysteresis,Ensemble-BPT,624,2892,363.5,190.0,487.5,1.0,1341,328,-1013,-1209,-902,0.0
+"A, rescaled π_b",all,Hysteresis-MADP,Chronos-BPT,56994,35136,-38.4,-48.4,-22.3,0.0,65,676,611,519,765,1.0
+"A, rescaled π_b",all,Hysteresis-MADP,Ensemble-BPT,56994,34374,-39.7,-50.1,-22.5,0.001,65,864,799,671,1011,1.0
+"A, rescaled π_b",S1+S2+S4,Hysteresis-MADP,Chronos-BPT,51282,31812,-38.0,-48.7,-20.5,0.0,25,492,467,417,567,1.0
+"A, rescaled π_b",S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,51282,31482,-38.6,-49.2,-19.6,0.001,25,536,511,460,615,1.0
+"A, rescaled π_b",S5,Hysteresis-MADP,Chronos-BPT,5712,3324,-41.8,-71.6,15.0,0.0475,40,184,144,54,235,0.9995
+"A, rescaled π_b",S5,Hysteresis-MADP,Ensemble-BPT,5712,2892,-49.4,-76.2,15.3,0.039,40,328,288,139,438,1.0
+"A-ind, rescaled π_b",all,Hysteresis,Chronos-BPT,54660,37314,-31.7,-42.3,-15.7,0.001,1391,1774,383,314,487,1.0
+"A-ind, rescaled π_b",all,Hysteresis,Ensemble-BPT,54660,37026,-32.3,-42.6,-15.2,0.003,1391,1838,447,388,551,1.0
+"A-ind, rescaled π_b",S1+S2+S4,Hysteresis,Chronos-BPT,50556,27786,-45.0,-54.8,-32.6,0.0,50,433,383,313,485,1.0
+"A-ind, rescaled π_b",S1+S2+S4,Hysteresis,Ensemble-BPT,50556,27522,-45.6,-54.5,-31.9,0.0,50,497,447,388,553,1.0
+"A-ind, rescaled π_b",S5,Hysteresis,Chronos-BPT,4104,9528,132.2,74.6,563.8,1.0,1341,1341,0,0,0,1.0
+"A-ind, rescaled π_b",S5,Hysteresis,Ensemble-BPT,4104,9504,131.6,74.5,512.0,1.0,1341,1341,0,0,0,1.0
+"A-ind, rescaled π_b",all,Hysteresis-MADP,Chronos-BPT,66684,37314,-44.0,-52.6,-33.8,0.0,287,1774,1487,1198,1806,1.0
+"A-ind, rescaled π_b",all,Hysteresis-MADP,Ensemble-BPT,66684,37026,-44.5,-52.4,-34.5,0.0,287,1838,1551,1301,1886,1.0
+"A-ind, rescaled π_b",S1+S2+S4,Hysteresis-MADP,Chronos-BPT,50556,27786,-45.0,-54.8,-32.3,0.0,50,433,383,315,485,1.0
+"A-ind, rescaled π_b",S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,50556,27522,-45.6,-54.4,-32.7,0.0,50,497,447,384,555,1.0
+"A-ind, rescaled π_b",S5,Hysteresis-MADP,Chronos-BPT,16128,9528,-40.9,-50.4,-32.0,0.0,237,1341,1104,852,1368,1.0
+"A-ind, rescaled π_b",S5,Hysteresis-MADP,Ensemble-BPT,16128,9504,-41.1,-50.3,-32.2,0.0,237,1341,1104,846,1368,1.0
+"C, κ = +3",all,Hysteresis,Chronos-BPT,43734,26313,-39.8,-54.1,-30.2,0.0,1366,91,-1275,-1379,-1243,0.0
+"C, κ = +3",all,Hysteresis,Ensemble-BPT,43734,24774,-43.4,-56.7,-36.5,0.0,1366,91,-1275,-1379,-1246,0.0
+"C, κ = +3",all,Hysteresis,RACER-Irr,43734,26979,-38.3,-52.1,-27.7,0.0,1366,91,-1275,-1379,-1243,0.0
+"C, κ = +3",S1+S2+S4,Hysteresis,Chronos-BPT,42966,23265,-45.9,-56.7,-37.7,0.0,25,17,-8,-12,-5,0.0
+"C, κ = +3",S1+S2+S4,Hysteresis,Ensemble-BPT,42966,21978,-48.8,-59.6,-42.4,0.0,25,17,-8,-12,-5,0.0
+"C, κ = +3",S1+S2+S4,Hysteresis,RACER-Irr,42966,23859,-44.5,-55.6,-35.4,0.0,25,17,-8,-12,-5,0.0
+"C, κ = +3",S5,Hysteresis,Chronos-BPT,768,3048,296.9,8.9,,0.983,1341,74,-1267,-1368,-1236,0.0
+"C, κ = +3",S5,Hysteresis,Ensemble-BPT,768,2796,264.1,22.3,,0.995,1341,74,-1267,-1368,-1236,0.0
+"C, κ = +3",S5,Hysteresis,RACER-Irr,768,3120,306.2,13.1,,0.988,1341,74,-1267,-1368,-1237,0.0
+"C, κ = +3",all,Hysteresis-MADP,Chronos-BPT,48990,26313,-46.3,-57.4,-38.9,0.0,100,91,-9,-13,-5,0.0
+"C, κ = +3",all,Hysteresis-MADP,Ensemble-BPT,48990,24774,-49.4,-60.2,-42.5,0.0,100,91,-9,-13,-5,0.0
+"C, κ = +3",all,Hysteresis-MADP,RACER-Irr,48990,26979,-44.9,-56.4,-36.0,0.0,100,91,-9,-13,-5,0.0
+"C, κ = +3",S1+S2+S4,Hysteresis-MADP,Chronos-BPT,42966,23265,-45.9,-57.0,-37.4,0.0,25,17,-8,-12,-5,0.0
+"C, κ = +3",S1+S2+S4,Hysteresis-MADP,Ensemble-BPT,42966,21978,-48.8,-59.6,-41.8,0.0,25,17,-8,-12,-5,0.0
+"C, κ = +3",S1+S2+S4,Hysteresis-MADP,RACER-Irr,42966,23859,-44.5,-55.7,-35.3,0.0,25,17,-8,-12,-5,0.0
+"C, κ = +3",S5,Hysteresis-MADP,Chronos-BPT,6024,3048,-49.4,-86.8,40.5,0.069,75,74,-1,-3,0,0.2985
+"C, κ = +3",S5,Hysteresis-MADP,Ensemble-BPT,6024,2796,-53.6,-86.1,39.4,0.0645,75,74,-1,-3,0,0.29
+"C, κ = +3",S5,Hysteresis-MADP,RACER-Irr,6024,3120,-48.2,-86.0,63.7,0.0745,75,74,-1,-3,0,0.308
+"C, κ = −3",all,Hysteresis,Physics,43734,33888,-22.5,-38.4,-9.8,0.004,1366,91,-1275,-1379,-1241,0.0
+"C, κ = −3",S1+S2+S4,Hysteresis,Physics,42966,31020,-27.8,-41.7,-15.7,0.002,25,17,-8,-12,-5,0.0
+"C, κ = −3",S5,Hysteresis,Physics,768,2868,273.4,83.3,,1.0,1341,74,-1267,-1368,-1236,0.0
+"C, κ = −3",all,Hysteresis-MADP,Physics,48990,33888,-30.8,-43.7,-18.3,0.0,100,91,-9,-13,-5,0.0
+"C, κ = −3",S1+S2+S4,Hysteresis-MADP,Physics,42966,31020,-27.8,-41.1,-15.1,0.0,25,17,-8,-12,-5,0.0
+"C, κ = −3",S5,Hysteresis-MADP,Physics,6024,2868,-52.4,-77.5,71.4,0.0755,75,74,-1,-3,0,0.2995

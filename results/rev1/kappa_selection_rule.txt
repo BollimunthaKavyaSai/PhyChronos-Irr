@@ -1,0 +1,7 @@
+Risk-margin selection rule (fixed 2026-12-20 12:25 IST, before any BPT/RACER calibration-window result was available;
+only the physics-planner calibration sweep had been run).
+Calibration window: fold-0 test window of each sector (precedes the evaluation window), totals over sectors 1, 2, 4, 5, per plant.
+Grid: kappa in {-6, -4.5, -3, -1.5, 0, 1.5, 3} for the physics planner, {0, 1.5, 3, 4.5, 6} for Chronos-BPT, Ensemble-BPT, RACER-Irr.
+Rule: among the grid values whose calibration-window stress hours are at most those of the farm rule with corrected thresholds
+(Hysteresis-MADP) on the same window, choose the one with the least water. If no value qualifies, choose the value with the fewest
+stress hours (ties: least water). The selected kappa is then applied once on the evaluation window (fold 1 to fold 3).

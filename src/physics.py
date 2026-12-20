@@ -46,7 +46,7 @@ class Bucket(nn.Module):
 
     def params(self):
         p = {k: BOUNDS[k][0] + (BOUNDS[k][1] - BOUNDS[k][0]) * torch.sigmoid(self.raw[k]) for k in BOUNDS}
-        if self.mode == "single":
+        if self.mode in ("single", "linstress"):
             p["r"] = torch.tensor(1.0); p["beta"] = torch.tensor(1.0); p["kappa"] = torch.tensor(0.0)
         return p
 
@@ -54,6 +54,8 @@ class Bucket(nn.Module):
         return ((self.SP - th) / (self.SP - self.PWP)).clamp(0, 1)
 
     def G(self, s):
+        if self.mode == "linstress":      # plant C: ET reduced linearly over the whole PWP-FC range (different stress function)
+            return ((s - self.PWP) / (self.FC - self.PWP)).clamp(0, 1)
         return ((s - self.PWP) / (self.MADP - self.PWP)).clamp(0, 1)
 
     def init_fast(self, th0, Ipast, p):
@@ -74,7 +76,7 @@ class Bucket(nn.Module):
             th = s + f
             nf = (1 - p["r"]) * f + p["alpha"] * If[:, k] * self.S(th)
             ns = s + p["beta"] * p["r"] * f - p["c"] * E[:, k, 0] * self.G(s) - p["d"] * (s - self.FC).clamp(min=0)
-            if self.mode == "single":
+            if self.mode in ("single", "linstress"):
                 ns = s + p["alpha"] * If[:, k] * self.S(s) - p["c"] * E[:, k, 0] * self.G(s) - p["d"] * (s - self.FC).clamp(min=0)
                 nf = torch.zeros_like(f)
             s, f = ns.clamp(0, 100), nf.clamp(0, 100)

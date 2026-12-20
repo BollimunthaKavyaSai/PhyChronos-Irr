@@ -35,6 +35,11 @@ CTRLS = (sys.argv[sys.argv.index("--ctrls") + 1].split(",") if "--ctrls" in sys.
 KAPPA = float(sys.argv[sys.argv.index("--kappa") + 1]) if "--kappa" in sys.argv else 0.0   # extra safety margin (points)
 PLANTS = sys.argv[sys.argv.index("--plants") + 1].split(",") if "--plants" in sys.argv else ["A", "B"]
 TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else ""
+WXNOISE = "--wxnoise" in sys.argv     # day-ahead weather-forecast error seen by the controller only (plant uses observed weather)
+CALIB = "--calib" in sys.argv       # run on the fold-0 test window (before the evaluation window) for risk-margin selection
+PIB_CAL = "--pib-cal" in sys.argv     # sensitivity: scale pi_b volume by logged/reconstructed ratio of the fold-0 test window (pre-evaluation)
+PLANT_C = "--plant-c" in sys.argv     # third simulator: single store, linear PWP-FC stress, calibrated before the evaluation window
+LOGDIR = C.RESULTS / "rev1" / "logs"
 OUT = C.RESULTS / "e8"
 rng = np.random.default_rng(C.SEED)
 _pipe = None
@@ -203,7 +208,7 @@ def behaviour_policy(z, hs, t, ctx):
             valve = True
         if th >= t_["stop"]:
             valve = False
-        lit[j] = 60 * t_["flow"] if (valve and 6 <= hour < 18) else 0.0
+        lit[j] = 60 * t_["flow"] * ctx.get("pib_scale", 1.0) if (valve and 6 <= hour < 18) else 0.0
         I2 = I.clone()
         I2[0, PH.NPAST:] = torch.tensor(lit, dtype=torch.float32)
         with torch.no_grad():
@@ -211,10 +216,30 @@ def behaviour_policy(z, hs, t, ctx):
     return lit
 
 
+def wx_perturb(hs, ts, z):
+    """Controller's view of the next 24 h with day-ahead forecast errors. Same seed per (sector, day) for every controller,
+    so comparisons stay paired. Errors: ET0 and radiation x(1+e), e~N(0,0.2); temperature +N(0,1.5) degC;
+    humidity +N(0,8) %; wind x(1+N(0,0.3)). Magnitudes follow typical day-ahead NWP errors."""
+    g = np.random.default_rng([C.SEED, z, ts.dayofyear])
+    e_et, e_t, e_h, e_w = g.normal(0, 0.2), g.normal(0, 1.5), g.normal(0, 8), g.normal(0, 0.3)
+    hh = hs.copy()
+    fut = slice(ts + pd.Timedelta(hours=1), ts + pd.Timedelta(hours=H))
+    hh.loc[fut, "et0"] = hh.loc[fut, "et0"] * max(0.0, 1 + e_et)
+    if "weather_radiation" in hh:
+        hh.loc[fut, "weather_radiation"] = hh.loc[fut, "weather_radiation"] * max(0.0, 1 + e_et)
+    if "weather_temp" in hh:
+        hh.loc[fut, "weather_temp"] = hh.loc[fut, "weather_temp"] + e_t
+    if "weather_humidity" in hh:
+        hh.loc[fut, "weather_humidity"] = (hh.loc[fut, "weather_humidity"] + e_h).clip(0, 100)
+    if "weather_wind_speed" in hh:
+        hh.loc[fut, "weather_wind_speed"] = hh.loc[fut, "weather_wind_speed"] * max(0.0, 1 + e_w)
+    return hh
+
+
 def run(z, plant_kind, ctrl, h, plant_model, ctx):
     a, b = P.season_window(z)
     fl = P.folds(z, h)
-    ev_start, ev_end = fl[1]["test_start"], fl[3]["test_end"]
+    ev_start, ev_end = (fl[0]["test_start"], fl[0]["test_end"]) if CALIB else (fl[1]["test_start"], fl[3]["test_end"])
     plant = E8.Plant(plant_kind, plant_model, z, NOISE)
     t_ = C.THRESH[z]
     flow = t_["flow"]
@@ -235,6 +260,13 @@ def run(z, plant_kind, ctrl, h, plant_model, ctx):
                 day_min = E8.edml_choose(ctx["edml"], x, flow, z)
             u = float(min(60, day_min)) if ok else 0.0
             day_min = max(0, day_min - u)
+        elif ctrl == "Hysteresis-MADP":
+            # farm rule with agronomically consistent thresholds: start at MADP, stop at FC (changes sector 5 only)
+            if th < t_["MADP"]:
+                valve = True
+            if th >= t_["FC"]:
+                valve = False
+            u = 60.0 if (valve and ok) else 0.0
         elif ctrl == "Hysteresis":
             if th < t_["start"]:
                 valve = True
@@ -250,7 +282,7 @@ def run(z, plant_kind, ctrl, h, plant_model, ctx):
                     for j in range(H):            # future index j <-> sim step ts + j
                         m = min(60, rem); lit[j] = m * flow; rem -= m
                     cands.append(lit)
-                lo, med = lower_bounds(ctrl, z, hs, ts, cands, ctx)
+                lo, med = lower_bounds(ctrl, z, wx_perturb(hs, ts, z) if WXNOISE else hs, ts, cands, ctx)
                 V = np.maximum(t_["MADP"] + KAPPA - lo, 0).sum(1)
                 okc = np.where(V <= V.min() + 0.5)[0]
                 day_min = DOSES[int(okc.min())]
@@ -266,9 +298,11 @@ def run(z, plant_kind, ctrl, h, plant_model, ctx):
             hs.loc[nxt, "liters"] = liters
             if "sm_obs_frac" in hs:
                 hs.loc[nxt, "sm_obs_frac"] = 1.0
-        log.append(dict(theta=th, liters=liters))
+        log.append(dict(ts=ts, theta=th, liters=liters))
         th = th_next
     L = pd.DataFrame(log)
+    LOGDIR.mkdir(parents=True, exist_ok=True)
+    L.assign(sector=z, MADP=t_["MADP"]).to_csv(LOGDIR / f"{plant_kind}_{ctrl}_k{KAPPA:g}{TAG}{'_wx' if WXNOISE else ''}{'_pib' if PIB_CAL else ''}{'_cal' if CALIB else ''}_s{z}.csv.gz", index=False)
     return dict(sector=z, plant=plant_kind, controller=ctrl, noise=NOISE, kappa=KAPPA, perturb=PERTURB, water_L=L.liters.sum(),
                 stress_h=int((L.theta < t_["MADP"]).sum()), danger_h=int((L.theta < t_["PWP"]).sum()),
                 excess_h=int((L.theta > t_["FC"]).sum()),
@@ -299,6 +333,8 @@ def q10_claim(key):
         return False
 
 def main():
+    if TAG.startswith("_rev") and not q10_claim("rev1" + TAG + ("_wx" if WXNOISE else "") + ("_pib" if PIB_CAL else "") + ("_cal" if CALIB else "") + ("_k%g" % KAPPA) + "_" + "+".join(CTRLS)):
+        return
     if (TAG.startswith("_sens_") or "racerchrono" in TAG or "plantloso" in TAG) and not q10_claim("q13_e8b" + TAG + ("_noise" if NOISE else "")):
         return
     torch.manual_seed(C.SEED)
@@ -331,6 +367,14 @@ def main():
             print("perturbed physics", z, {k: round(v, 3) for k, v in prm.items()}, flush=True)
             bucket = PH.Bucket(z, init=prm)
         ctx = dict(bucket=bucket, margin=phys_margin(z))
+        if PIB_CAL:
+            lg = rc = 0.0
+            for t0 in pd.date_range(fl[0]["test_start"].normalize() + pd.Timedelta(hours=6), fl[0]["test_end"] - pd.Timedelta(hours=24), freq="1D"):
+                if t0 in h.index:
+                    rc += behaviour_policy(z, h, t0, ctx).sum()
+                    lg += h["liters"].loc[t0 + pd.Timedelta(hours=1): t0 + pd.Timedelta(hours=H)].fillna(0).sum()
+            ctx["pib_scale"] = float(np.clip(lg / rc, 0.05, 1.0)) if rc > 0 else 1.0
+            print("pib_scale", z, round(ctx["pib_scale"], 3), "logged", lg, "reconstructed", rc, flush=True)
         if any(c in CTRLS for c in ("PhyChronos-Irr", "PhyChronos-Delta")):
             ctx["head"] = train_fold1_head(z, h, cdf, bucket, tr_end)
         if "RACER-Irr" in CTRLS:
@@ -341,7 +385,7 @@ def main():
             tr = [t for t in HY.season_origins(z, h) if t <= lim and t in avail]
             X, Cq, Pp, Y, CF = RC.assemble(z, h, tr, cdf, build_cache(), bucket, lim)
             ctx["racer"] = RC.train_racer(X, Cq, Pp, Y, CF, z, True, RC.assemble.last_T)
-        if "EDML" in CTRLS:
+        if "EDML" in CTRLS or "Fixed-interval" in CTRLS:
             ctx["edml"] = E8.fit_edml(h, a, tr_end)
             ctx["fixed_min"] = h.loc[a:tr_end, "irr_min"].sum() / max((tr_end - a).days, 1)
         if PLANT_LOSO:
@@ -351,7 +395,8 @@ def main():
             med = {k: float(np.median([d[k] for d in others])) for k in others[0]}
             plants = {"A": PH.Bucket(z, init=med)}
         else:
-            plants = ({"S": E8.fit_bucket(z, h, a, b, "single")} if PLANT_SINGLE else {"A": E8.fit_bucket(z, h, a, b), "B": E8.fit_sim_b(h)})
+            plants = ({"C": E8.fit_bucket(z, h, a, fl[1]["test_start"], "linstress")} if PLANT_C else
+                      {"S": E8.fit_bucket(z, h, a, b, "single")} if PLANT_SINGLE else {"A": E8.fit_bucket(z, h, a, b), "B": E8.fit_sim_b(h)})
         for pk, pm in plants.items():
             if pk not in PLANTS:
                 continue
@@ -359,7 +404,7 @@ def main():
                 r = run(z, pk, ctrl, h, pm, ctx)
                 rows.append(r)
                 print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()}, flush=True)
-                pd.DataFrame(rows).to_csv(OUT / f"e8b_results{'_noise' if NOISE else ''}{TAG}.csv", index=False)
+                pd.DataFrame(rows).to_csv(OUT / f"e8b_results{'_noise' if NOISE else ''}{TAG}{'_wx' if WXNOISE else ''}{'_pib' if PIB_CAL else ''}{'_cal' if CALIB else ''}_k{KAPPA:g}.csv" if CALIB else OUT / f"e8b_results{'_noise' if NOISE else ''}{TAG}{'_wx' if WXNOISE else ''}{'_pib' if PIB_CAL else ''}.csv", index=False)
     R = pd.DataFrame(rows)
     print(R.groupby(["plant", "controller"])[["water_L", "stress_h", "danger_h", "optimal_frac"]]
           .agg({"water_L": "sum", "stress_h": "sum", "danger_h": "sum", "optimal_frac": "mean"}).round(2).to_string())

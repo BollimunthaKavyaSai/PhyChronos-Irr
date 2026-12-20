@@ -1,0 +1,9 @@
+model,fold,best_val_mse,epochs
+DLinear-long,0,0.0709,17
+DLinear-long,1,0.0666,13
+DLinear-long,2,0.0595,11
+DLinear-long,3,0.0541,11
+PatchTST-long,0,0.0746,12
+PatchTST-long,1,0.0609,12
+PatchTST-long,2,0.0584,12
+PatchTST-long,3,0.0522,17

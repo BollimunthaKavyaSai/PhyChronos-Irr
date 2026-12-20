@@ -3,6 +3,7 @@ models over sectors 1, 2, 4, 5. Multivariate-to-univariate (MS): soil moisture +
 
 Usage: python e2_deep.py [DLinear PatchTST iTransformer TimeXer TiDE TimeMixer TSMixer LSTM]
 """
+import os
 import sys
 import time
 import types
@@ -120,8 +121,13 @@ def run_model(name):
         tr, va = cat(tr), cat(va)
         model = build(name)
         opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+        # default protocol: <= 12 epochs, patience 2; revision protocol (DEEP_EPOCHS/DEEP_PATIENCE): longer training with
+        # learning-rate decay on plateau, still early-stopped on the chronological validation split of the training period
+        EPOCHS, PAT = int(os.environ.get("DEEP_EPOCHS", 12)), int(os.environ.get("DEEP_PATIENCE", 2))
+        sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, factor=0.5, patience=max(1, PAT // 2)) if EPOCHS > 12 else None
+        curve = []
         best, best_state, bad = 1e9, None, 0
-        for ep in range(12):
+        for ep in range(EPOCHS):
             model.train()
             perm = torch.randperm(len(tr[0]))
             for i in range(0, len(perm), 64):
@@ -132,12 +138,15 @@ def run_model(name):
             model.eval()
             with torch.no_grad():
                 vl = nn.functional.mse_loss(forward(model, va), va[2][:, -H:, -1]).item()
+            curve.append(vl)
+            if sched is not None:
+                sched.step(vl)
             if vl < best - 1e-4:
                 best, bad = vl, 0
                 best_state = {kk: v.clone() for kk, v in model.state_dict().items()}
             else:
                 bad += 1
-                if bad >= 2:
+                if bad >= PAT:
                     break
         model.load_state_dict(best_state)
         model.eval()
@@ -150,7 +159,8 @@ def run_model(name):
             valid = [t for t in orig if t in hs[z].index]
             for t, pp in zip(valid, p):
                 frames.append(P.pred_frame(z, k, t, pp))
-        print(f"  {name} fold {k}: train {len(tr[0])} val {len(va[0])} best val {best:.4f} epochs {ep + 1}", flush=True)
+        print(f"  {name} fold {k}: train {len(tr[0])} val {len(va[0])} best val {best:.4f} epochs {ep + 1} "
+              f"curve {' '.join(f'{v:.4f}' for v in curve)}", flush=True)
     return frames
 
 
@@ -158,8 +168,12 @@ if __name__ == "__main__":
     names = sys.argv[1:] or ["DLinear", "PatchTST", "iTransformer", "TimeXer", "TiDE", "TimeMixer", "TSMixer", "LSTM"]
     for n in names:
         t0 = time.time()
+        sfx = os.environ.get("DEEP_SUFFIX", "")
+        if sfx and not os.environ.get("DEEP_FORCE") and (P.PRED_DIR / f"{n}{sfx}.csv.gz").exists():
+            print(f"{n}{sfx}: predictions exist, skipped", flush=True)
+            continue
         try:
-            P.save_preds(n, run_model(n))
+            P.save_preds(n + os.environ.get("DEEP_SUFFIX", ""), run_model(n))
             print(f"{n}: done in {time.time() - t0:.0f}s", flush=True)
         except Exception as e:
             import traceback

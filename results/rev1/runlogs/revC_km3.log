@@ -1,0 +1,7 @@
+{'sector': 1, 'plant': 'C', 'controller': 'Physics', 'noise': False, 'kappa': -3.0, 'perturb': '', 'water_L': np.float64(7623.0), 'stress_h': 0, 'danger_h': 0, 'excess_h': 0, 'optimal_frac': 1.0, 'drainage': 0.0, 'hours': 1031, 'n_decisions': 43, 'mean_dose_min': 161.16}
+{'sector': 2, 'plant': 'C', 'controller': 'Physics', 'noise': False, 'kappa': -3.0, 'perturb': '', 'water_L': np.float64(16302.0), 'stress_h': 0, 'danger_h': 0, 'excess_h': 0, 'optimal_frac': 1.0, 'drainage': 0.0, 'hours': 1060, 'n_decisions': 44, 'mean_dose_min': 336.82}
+{'sector': 4, 'plant': 'C', 'controller': 'Physics', 'noise': False, 'kappa': -3.0, 'perturb': '', 'water_L': np.float64(7095.0), 'stress_h': 17, 'danger_h': 0, 'excess_h': 0, 'optimal_frac': 0.99, 'drainage': 0.0, 'hours': 1348, 'n_decisions': 56, 'mean_dose_min': 115.18}
+{'sector': 5, 'plant': 'C', 'controller': 'Physics', 'noise': False, 'kappa': -3.0, 'perturb': '', 'water_L': np.float64(2868.0), 'stress_h': 74, 'danger_h': 0, 'excess_h': 0, 'optimal_frac': 0.94, 'drainage': 0.0, 'hours': 1341, 'n_decisions': 56, 'mean_dose_min': 128.04}
+                  water_L  stress_h  danger_h  optimal_frac
+plant controller                                           
+C     Physics     33888.0        91         0          0.98

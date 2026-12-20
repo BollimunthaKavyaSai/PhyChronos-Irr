@@ -1,0 +1,13 @@
+plant   controller  ref_stress_h  kappa  cal_water_L  cal_stress_h  qualified                    grid
+    A  Chronos-BPT            37    1.5      11859.0            34       True           0,1.5,3,4.5,6
+    A Ensemble-BPT            37    3.0      12945.0            34       True           0,1.5,3,4.5,6
+    A      Physics            37   -4.5      13476.0            34       True -6,-4.5,-3,-1.5,0,1.5,3
+    A    RACER-Irr            37    1.5      11739.0            50      False           0,1.5,3,4.5,6
+A-ind  Chronos-BPT            77    3.0      17697.0            62       True           0,1.5,3,4.5,6
+A-ind Ensemble-BPT            77    3.0      15843.0            56       True           0,1.5,3,4.5,6
+A-ind      Physics            77   -1.5      20022.0            56       True -6,-4.5,-3,-1.5,0,1.5,3
+A-ind    RACER-Irr            77    1.5      14694.0            56       True           0,1.5,3,4.5,6
+    C  Chronos-BPT            47    1.5       8577.0            39       True           0,1.5,3,4.5,6
+    C Ensemble-BPT            47    1.5       7719.0            35       True           0,1.5,3,4.5,6
+    C      Physics            47   -4.5       9489.0            35       True -6,-4.5,-3,-1.5,0,1.5,3
+    C    RACER-Irr            47    1.5       7899.0            35       True           0,1.5,3,4.5,6

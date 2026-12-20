@@ -61,13 +61,13 @@ class Plant:
         self.drain = 0.0
 
     def step(self, th, liters, et0, hour):
-        if self.kind == "S":
+        if self.kind in ("S", "C"):
             # single-store bucket plant: no fast store, no redistribution or retention, no probe thermal term
             p = PH.params_dict(self.m)
             if not hasattr(self, "s"):
                 self.s = th
             S = np.clip((self.m.SP - self.s) / (self.m.SP - self.m.PWP), 0, 1)
-            G = np.clip((self.s - self.m.PWP) / (self.m.MADP - self.m.PWP), 0, 1)
+            G = float(self.m.G(torch.tensor(self.s)))
             dr = max(self.s - self.m.FC, 0) * p["d"]
             self.drain += dr
             self.s = float(np.clip(self.s + p["alpha"] * liters * S - p["c"] * et0 * G - dr, 0, 100))
